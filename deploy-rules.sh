@@ -5,10 +5,8 @@ function deploy_rules() {
   echo "Deploying rules to database $database"
   jq --arg database "$database" '.firestore.database = $database' firebase.json > firebase.json.new
   mv firebase.json.new firebase.json
-  cp firestore.rules firestore.rules.orig
-  sed -i '' 's/TIMESTAMP/'$(date +%s)'/' firestore.rules
+  sed 's/TIMESTAMP/'$(date +%s)'/' firestore.rules.template > firestore.rules
   npm exec firebase -- deploy --only firestore:rules
-  mv firestore.rules.orig firestore.rules
   sleep 0.5
 }
 
